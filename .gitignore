@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Node modules (for future use)
+node_modules/
+
+# Environment files (for future use)
+.env
