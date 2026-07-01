@@ -1,109 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mortgage Calculator CZ</title>
+
+    <title>HypoCalc CZ | Mortgage Calculator</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Mortgage Calculator CZ</h1>
-        <p>Calculate your monthly mortgage payment quickly and easily.</p>
+    <!-- =========================
+            NAVIGATION
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-house"></i>
+
+            <div>
+                <h1>HypoCalc CZ</h1>
+                <p>Mortgage Calculator</p>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li><a href="#">Calculator</a></li>
+
+                <li><a href="#">Comparison</a></li>
+
+                <li><a href="#">Refinance</a></li>
+
+                <li><a href="#">Affordability</a></li>
+
+                <li><a href="#">Saved</a></li>
+
+            </ul>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="language-btn">
+                EN
+            </button>
+
+            <button class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="save-btn">
+
+                <i class="fa-regular fa-bookmark"></i>
+
+                Save Calculation
+
+            </button>
+
+        </div>
+
     </header>
 
-    <main>
 
-        <section class="calculator">
 
-            <h2>Mortgage Details</h2>
+    <!-- =========================
+            MAIN
+    ========================== -->
 
-            <form id="mortgage-form">
+    <main class="container">
 
-                <div class="form-group">
-                    <label for="property-price">Property Price (CZK)</label>
-                    <input
-                        type="number"
-                        id="property-price"
-                        placeholder="6000000"
-                        min="0"
-                        required>
-                </div>
+        <!-- =========================
+                SIDEBAR
+        ========================== -->
 
-                <div class="form-group">
-                    <label for="down-payment">Own Funds (CZK)</label>
-                    <input
-                        type="number"
-                        id="down-payment"
-                        placeholder="1200000"
-                        min="0"
-                        required>
-                </div>
+        <aside class="sidebar">
 
-                <div class="form-group">
-                    <label for="interest-rate">Interest Rate (%)</label>
-                    <input
-                        type="number"
-                        id="interest-rate"
-                        placeholder="4.5"
-                        step="0.01"
-                        min="0"
-                        required>
-                </div>
+            <div class="card">
 
-                <div class="form-group">
-                    <label for="loan-term">Loan Term (Years)</label>
-                    <input
-                        type="number"
-                        id="loan-term"
-                        placeholder="30"
-                        min="1"
-                        required>
-                </div>
+                <h2>
 
-                <button type="submit">
-                    Calculate Mortgage
-                </button>
+                    <i class="fa-solid fa-house"></i>
 
-            </form>
+                    Mortgage Details
 
-        </section>
+                </h2>
 
-        <section class="results">
+                <form id="mortgage-form">
 
-            <h2>Results</h2>
+                    <div class="form-group">
 
-            <div class="result-item">
-                <h3>Mortgage Amount</h3>
-                <p id="mortgage-amount">0 CZK</p>
+                        <label for="property-price">
+                            Property Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="property-price"
+                            placeholder="6 000 000">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="down-payment">
+                            Own Funds
+                        </label>
+
+                        <input
+                            type="number"
+                            id="down-payment"
+                            placeholder="1 200 000">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="interest-rate">
+                            Interest Rate (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="interest-rate"
+                            placeholder="4.5">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="loan-term">
+                            Loan Term (Years)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="loan-term"
+                            placeholder="30">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="payment-frequency">
+                            Payment Frequency
+                        </label>
+
+                        <select id="payment-frequency">
+
+                            <option>Monthly</option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit" class="calculate-btn">
+
+                        Calculate Mortgage
+
+                    </button>
+
+                    <button type="reset" class="reset-btn">
+
+                        Reset
+
+                    </button>
+
+                </form>
+
             </div>
 
-            <div class="result-item">
-                <h3>Monthly Payment</h3>
-                <p id="monthly-payment">0 CZK</p>
-            </div>
+        </aside>
 
-            <div class="result-item">
-                <h3>Total Interest</h3>
-                <p id="total-interest">0 CZK</p>
-            </div>
 
-            <div class="result-item">
-                <h3>Total Paid</h3>
-                <p id="total-paid">0 CZK</p>
-            </div>
+
+        <!-- =========================
+                DASHBOARD
+        ========================== -->
+
+        <section class="dashboard">
+
+            <!-- KPI Cards -->
+
+            <section class="top-cards">
+
+                <article class="summary-card">
+
+                    <h3>Monthly Payment</h3>
+
+                    <h2 id="monthly-payment">
+                        0 Kč
+                    </h2>
+
+                </article>
+
+                <article class="summary-card">
+
+                    <h3>Total Interest</h3>
+
+                    <h2 id="total-interest">
+                        0 Kč
+                    </h2>
+
+                </article>
+
+                <article class="summary-card">
+
+                    <h3>Total Paid</h3>
+
+                    <h2 id="total-paid">
+                        0 Kč
+                    </h2>
+
+                </article>
+
+                <article class="summary-card">
+
+                    <h3>Mortgage Amount</h3>
+
+                    <h2 id="mortgage-amount">
+                        0 Kč
+                    </h2>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- Results -->
+
+            <section class="results-section">
+
+                <div class="card">
+
+                    <h2>Your Results</h2>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Total Cost Breakdown</h2>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Charts -->
+
+            <section class="charts-section">
+
+                <div class="card">
+
+                    <h2>Amortization Overview</h2>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Amortization Schedule</h2>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Feature Cards -->
+
+            <section class="features">
+
+                <div class="feature-card">
+
+                    Compare Interest Rates
+
+                </div>
+
+                <div class="feature-card">
+
+                    Refinance Calculator
+
+                </div>
+
+                <div class="feature-card">
+
+                    Affordability Calculator
+
+                </div>
+
+                <div class="feature-card">
+
+                    Actions
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Compare Rates -->
+
+            <section class="compare-rates">
+
+                <div class="card">
+
+                    <h2>
+
+                        Compare Interest Rates
+
+                    </h2>
+
+                </div>
+
+            </section>
 
         </section>
 
     </main>
 
+
+
     <footer>
-        <p>&copy; 2026 Mortgage Calculator CZ</p>
+
+        © 2026 HypoCalc CZ
+
     </footer>
 
     <script src="script.js"></script>
 
 </body>
+
 </html>

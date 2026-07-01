@@ -1,56 +1,179 @@
-// Get the form
+// ================================
+// ELEMENTS
+// ================================
+
 const form = document.getElementById("mortgage-form");
 
-// Listen for form submission
-form.addEventListener("submit", function (event) {
+const propertyPriceInput = document.getElementById("property-price");
+const downPaymentInput = document.getElementById("down-payment");
+const interestRateInput = document.getElementById("interest-rate");
+const loanTermInput = document.getElementById("loan-term");
 
-    // Prevent page refresh
+const mortgageAmountElement = document.getElementById("mortgage-amount");
+const monthlyPaymentElement = document.getElementById("monthly-payment");
+const totalInterestElement = document.getElementById("total-interest");
+const totalPaidElement = document.getElementById("total-paid");
+
+// ================================
+// EVENTS
+// ================================
+
+form.addEventListener("submit", calculateMortgage);
+
+// ================================
+// MAIN FUNCTION
+// ================================
+
+function calculateMortgage(event) {
+
     event.preventDefault();
 
-    // Get user input
-    const propertyPrice = Number(document.getElementById("property-price").value);
-    const downPayment = Number(document.getElementById("down-payment").value);
-    const interestRate = Number(document.getElementById("interest-rate").value);
-    const loanTerm = Number(document.getElementById("loan-term").value);
+    // Read values
 
-    // Calculate mortgage amount
+    const propertyPrice = Number(propertyPriceInput.value);
+    const downPayment = Number(downPaymentInput.value);
+    const interestRate = Number(interestRateInput.value);
+    const loanTerm = Number(loanTermInput.value);
+
+    // Validation
+
+    if (!validateInputs(propertyPrice, downPayment, interestRate, loanTerm)) {
+        return;
+    }
+
+    // Mortgage amount
+
     const mortgageAmount = propertyPrice - downPayment;
 
-    // Convert annual interest to monthly
-    const monthlyInterest = interestRate / 100 / 12;
+    // Calculate payment
 
-    // Number of monthly payments
-    const numberOfPayments = loanTerm * 12;
+    const monthlyPayment = calculateMonthlyPayment(
+        mortgageAmount,
+        interestRate,
+        loanTerm
+    );
 
-    // Monthly mortgage payment formula
-    const monthlyPayment =
-        mortgageAmount *
-        (monthlyInterest * Math.pow(1 + monthlyInterest, numberOfPayments)) /
-        (Math.pow(1 + monthlyInterest, numberOfPayments) - 1);
+    // Calculate totals
 
-    // Total amount paid
-    const totalPaid = monthlyPayment * numberOfPayments;
+    const totalPaid = monthlyPayment * loanTerm * 12;
 
-    // Total interest
     const totalInterest = totalPaid - mortgageAmount;
 
-    // Display results
-    document.getElementById("mortgage-amount").textContent =
-        mortgageAmount.toLocaleString("cs-CZ") + " Kč";
+    // Display
 
-    document.getElementById("monthly-payment").textContent =
-        monthlyPayment.toLocaleString("cs-CZ", {
-            maximumFractionDigits: 0
-        }) + " Kč";
+    displayResults(
+        mortgageAmount,
+        monthlyPayment,
+        totalInterest,
+        totalPaid
+    );
 
-    document.getElementById("total-interest").textContent =
-        totalInterest.toLocaleString("cs-CZ", {
-            maximumFractionDigits: 0
-        }) + " Kč";
+}
 
-    document.getElementById("total-paid").textContent =
-        totalPaid.toLocaleString("cs-CZ", {
-            maximumFractionDigits: 0
-        }) + " Kč";
+// ================================
+// VALIDATION
+// ================================
 
-});
+function validateInputs(price, down, rate, years) {
+
+    if (price <= 0) {
+
+        alert("Property price must be greater than 0.");
+
+        return false;
+
+    }
+
+    if (down < 0) {
+
+        alert("Down payment cannot be negative.");
+
+        return false;
+
+    }
+
+    if (down >= price) {
+
+        alert("Down payment cannot be greater than the property price.");
+
+        return false;
+
+    }
+
+    if (rate <= 0) {
+
+        alert("Interest rate must be greater than 0.");
+
+        return false;
+
+    }
+
+    if (years <= 0) {
+
+        alert("Loan term must be greater than 0.");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+// ================================
+// MORTGAGE FORMULA
+// ================================
+
+function calculateMonthlyPayment(amount, annualRate, years) {
+
+    const monthlyRate = annualRate / 100 / 12;
+
+    const payments = years * 12;
+
+    const payment =
+        amount *
+        (monthlyRate * Math.pow(1 + monthlyRate, payments)) /
+        (Math.pow(1 + monthlyRate, payments) - 1);
+
+    return payment;
+
+}
+
+// ================================
+// DISPLAY
+// ================================
+
+function displayResults(
+    mortgageAmount,
+    monthlyPayment,
+    totalInterest,
+    totalPaid
+) {
+
+    mortgageAmountElement.textContent =
+        formatCurrency(mortgageAmount);
+
+    monthlyPaymentElement.textContent =
+        formatCurrency(monthlyPayment);
+
+    totalInterestElement.textContent =
+        formatCurrency(totalInterest);
+
+    totalPaidElement.textContent =
+        formatCurrency(totalPaid);
+
+}
+
+// ================================
+// FORMAT
+// ================================
+
+function formatCurrency(number) {
+
+    return number.toLocaleString("cs-CZ", {
+
+        maximumFractionDigits: 0
+
+    }) + " Kč";
+
+}
