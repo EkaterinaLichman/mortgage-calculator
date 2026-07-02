@@ -1,4 +1,6 @@
-/* HypoCalc CZ - style.css */
+/* =================================
+   GLOBAL
+================================= */
 
 :root{
 --primary:#2563eb;
@@ -8,153 +10,421 @@
 --text:#1f2937;
 --muted:#6b7280;
 --border:#e5e7eb;
---radius:18px;
---shadow:0 10px 30px rgba(15,23,42,.08);
+--radius:16px;
+--shadow:0 8px 24px rgba(15,23,42,.08);
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-font-family:"Inter",sans-serif;
-background:linear-gradient(180deg,#eef5ff 0%,#f8fbff 180px,#f4f7fb 181px);
-color:var(--text);
+html{
+    font-size:14px;
 }
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:linear-gradient(
+        180deg,
+        #eef5ff 0%,
+        #f8fbff 180px,
+        #f4f7fb 181px
+    );
+
+    color:var(--text);
+
+    font-size:.92rem;
+
+}
+
+
+
+/* =================================
+   NAVBAR
+================================= */
 
 .navbar{
-background:rgba(255,255,255,.92)!important;
-backdrop-filter:blur(12px);
-box-shadow:var(--shadow);
+
+    background:rgba(255,255,255,.92)!important;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:var(--shadow);
+
+    padding:10px 30px;
+
 }
 
-.navbar-brand{font-weight:800;font-size:1.35rem}
+.navbar-brand{
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+}
+
+.navbar .btn{
+
+    font-size:.82rem;
+
+    padding:.45rem .8rem;
+
+}
+
+
+
+/* =================================
+   CARDS
+================================= */
 
 .card{
-border:none;
-border-radius:var(--radius);
-box-shadow:var(--shadow);
-transition:.25s ease;
+
+    border:none;
+
+    border-radius:16px;
+
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+
 }
 
 .card:hover{
-transform:translateY(-4px);
+
+    transform:translateY(-3px);
+
 }
 
-.card-body{padding:1.5rem}
+.card-body{
 
-.form-label{
-font-weight:600;
-margin-bottom:.45rem;
+    padding:18px;
+
 }
 
-.form-control{
-border-radius:12px;
-padding:.8rem 1rem;
-border:1px solid var(--border);
+
+
+/* =================================
+   TITLES
+================================= */
+
+h3{
+
+    font-size:1.2rem;
+
 }
 
-.form-control:focus{
-border-color:var(--primary);
-box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
+h4{
+
+    font-size:1.05rem;
+
 }
 
-.btn{
-border-radius:12px;
-font-weight:600;
-padding:.75rem 1rem;
-}
+h5{
 
-.btn-primary{
-background:var(--primary);
-border-color:var(--primary);
-}
+    font-size:.95rem;
 
-.btn-primary:hover{
-background:var(--primary-dark);
-border-color:var(--primary-dark);
-}
-
-.rate-btn{
-transition:.2s;
-}
-
-.rate-btn:hover{
-transform:translateX(4px);
-}
-
-h3,h4,h5{
-font-weight:700;
 }
 
 small{
-display:block;
-color:var(--muted);
-margin-bottom:.5rem;
+
+    font-size:.78rem;
+
+    color:var(--muted);
+
 }
+
+
+
+/* =================================
+   FORM
+================================= */
+
+.form-label{
+
+    font-size:.82rem;
+
+    font-weight:600;
+
+    margin-bottom:.35rem;
+
+}
+
+.form-control{
+
+    border-radius:10px;
+
+    padding:.55rem .75rem;
+
+    font-size:.9rem;
+
+}
+
+.form-control:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 .15rem rgba(37,99,235,.15);
+
+}
+
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn{
+
+    border-radius:10px;
+
+    font-size:.85rem;
+
+    font-weight:600;
+
+    padding:.55rem .9rem;
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    border-color:var(--primary);
+
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-dark);
+
+}
+
+
+
+/* =================================
+   QUICK RATE BUTTONS
+================================= */
+
+.rate-btn{
+
+    transition:.2s;
+
+}
+
+.rate-btn:hover{
+
+    transform:translateX(3px);
+
+}
+
+
+
+/* =================================
+   KPI CARDS
+================================= */
 
 #monthly-payment,
 #total-interest,
 #total-paid,
 #mortgage-amount{
-font-size:2rem;
-font-weight:800;
-color:var(--primary);
+
+    font-size:1.45rem;
+
+    font-weight:700;
+
+    color:var(--primary);
+
 }
+
+
+
+/* =================================
+   SUMMARY
+================================= */
 
 #summary-price,
 #summary-downpayment,
 #summary-mortgage,
 #summary-interest{
-font-weight:700;
+
+    font-size:.95rem;
+
+    font-weight:600;
+
 }
+
+
+
+/* =================================
+   CHARTS
+================================= */
 
 canvas{
-width:100%!important;
-height:320px!important;
+
+    width:100%!important;
+
+    height:260px!important;
+
 }
+
+
+
+/* =================================
+   TABLE
+================================= */
 
 .table{
-margin-top:1rem;
-}
 
-.table thead{
-background:#f8fafc;
+    margin-top:10px;
+
+    font-size:.82rem;
+
 }
 
 .table th{
-font-weight:700;
-white-space:nowrap;
+
+    font-size:.8rem;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
 }
 
 .table td{
-vertical-align:middle;
+
+    font-size:.8rem;
+
+    vertical-align:middle;
+
 }
+
+
+
+/* =================================
+   AMORTIZATION
+================================= */
+
+.amortization-scroll{
+
+    height:380px;
+
+    overflow-y:auto;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+}
+
+.amortization-scroll table{
+
+    margin:0;
+
+}
+
+.amortization-scroll thead th{
+
+    position:sticky;
+
+    top:0;
+
+    background:white;
+
+    z-index:10;
+
+}
+
+
+
+/* Scrollbar */
+
+.amortization-scroll::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.amortization-scroll::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:20px;
+
+}
+
+
+
+/* =================================
+   FEATURE ICONS
+================================= */
 
 .fa-2x{
-color:var(--primary);
+
+    font-size:1.6rem!important;
+
+    color:var(--primary);
+
 }
+
+
+
+/* =================================
+   FOOTER
+================================= */
 
 footer{
-margin-top:3rem;
-color:var(--muted);
+
+    margin-top:40px;
+
+    padding:20px;
+
+    text-align:center;
+
+    font-size:.8rem;
+
+    color:var(--muted);
+
 }
 
-@media (max-width:992px){
-#monthly-payment,
-#total-interest,
-#total-paid,
-#mortgage-amount{
-font-size:1.5rem;
-}
-.card-body{
-padding:1.2rem;
-}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:992px){
+
+    html{
+
+        font-size:13px;
+
+    }
+
+    .card-body{
+
+        padding:15px;
+
+    }
+
+    canvas{
+
+        height:220px!important;
+
+    }
+
 }
 
-@media (max-width:768px){
-.navbar .btn{
-padding:.55rem .75rem;
-font-size:.9rem;
-}
-canvas{
-height:260px!important;
-}
+@media(max-width:768px){
+
+    html{
+
+        font-size:12px;
+
+    }
+
 }

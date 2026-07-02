@@ -125,16 +125,98 @@
 </div></div></div>
 
 <div class="col-lg-6">
-<div class="card shadow-sm h-100">
-<div class="card-body">
-<h4>Amortization Schedule</h4>
-<div class="table-responsive">
-<table class="table table-hover">
-<thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
-<tbody id="amortization-body"></tbody>
-</table>
+
+    <div class="card shadow-sm h-100">
+
+        <div class="card-body">
+
+            <h4>Amortization Schedule</h4>
+
+            <div class="amortization-scroll">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Month</th>
+                            <th>Payment</th>
+                            <th>Interest</th>
+                            <th>Principal</th>
+                            <th>Balance</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="amortization-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
-</div></div></div>
+
+<div class="row mt-4">
+
+    <div class="col-12">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4>
+
+                    <i class="fa-solid fa-gears me-2"></i>
+
+                    Actions
+
+                </h4>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <button
+                        id="download-pdf"
+                        class="btn btn-danger">
+
+                        <i class="fa-solid fa-file-pdf me-2"></i>
+
+                        Download PDF
+
+                    </button>
+
+                    <button
+                        id="save-calculation"
+                        class="btn btn-primary">
+
+                        <i class="fa-regular fa-bookmark me-2"></i>
+
+                        Save Calculation
+
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="btn btn-outline-secondary">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
