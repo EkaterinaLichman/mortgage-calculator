@@ -1,351 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HypoCalc CZ | Mortgage Calculator</title>
 
-    <title>HypoCalc CZ | Mortgage Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Icons -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-    <!-- =========================
-            NAVIGATION
-    ========================== -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+<div class="container-fluid px-4">
+<a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-house text-primary me-2"></i>HypoCalc CZ</a>
 
-    <header class="navbar">
+<div class="ms-auto d-flex gap-2">
+<button class="btn btn-outline-secondary">EN</button>
+<button class="btn btn-outline-secondary"><i class="fa-solid fa-moon"></i></button>
+<button class="btn btn-primary"><i class="fa-regular fa-bookmark me-2"></i>Save</button>
+</div>
+</div>
+</nav>
 
-        <div class="logo">
+<div class="container-fluid py-4">
 
-            <i class="fa-solid fa-house"></i>
+<div class="row g-4">
 
-            <div>
-                <h1>HypoCalc CZ</h1>
-                <p>Mortgage Calculator</p>
-            </div>
+<div class="col-lg-3">
 
-        </div>
+<div class="card shadow-sm">
 
-        <nav>
+<div class="card-body">
 
-            <ul class="nav-links">
+<h3 class="mb-4"><i class="fa-solid fa-house me-2"></i>Mortgage Details</h3>
 
-                <li><a href="#">Calculator</a></li>
+<form id="mortgage-form">
 
-                <li><a href="#">Comparison</a></li>
+<div class="mb-3">
+<label class="form-label">Property Price</label>
+<input id="property-price" class="form-control" type="number" placeholder="6000000">
+</div>
 
-                <li><a href="#">Refinance</a></li>
+<div class="mb-3">
+<label class="form-label">Own Funds</label>
+<input id="down-payment" class="form-control" type="number" placeholder="1200000">
+</div>
 
-                <li><a href="#">Affordability</a></li>
+<div class="mb-3">
+<label class="form-label">Interest Rate (%)</label>
+<input id="interest-rate" class="form-control" type="number" step="0.01" placeholder="4.5">
+</div>
 
-                <li><a href="#">Saved</a></li>
+<div class="mb-3">
+<label class="form-label">Loan Term (Years)</label>
+<input id="loan-term" class="form-control" type="number" placeholder="30">
+</div>
 
-            </ul>
+<button class="btn btn-primary w-100 mb-2" type="submit">Calculate Mortgage</button>
+<button class="btn btn-outline-secondary w-100" type="reset">Reset</button>
 
-        </nav>
+<hr>
 
-        <div class="nav-actions">
+<h5 class="mb-3">Quick Interest Rates</h5>
 
-            <button class="language-btn">
-                EN
-            </button>
+<div class="d-grid gap-2">
 
-            <button class="theme-btn">
-                <i class="fa-solid fa-moon"></i>
-            </button>
+<button type="button" class="btn btn-outline-primary rate-btn" data-rate="3.49">3.49%</button>
+<button type="button" class="btn btn-outline-primary rate-btn" data-rate="3.99">3.99%</button>
+<button type="button" class="btn btn-outline-primary rate-btn" data-rate="4.49">4.49%</button>
+<button type="button" class="btn btn-outline-primary rate-btn" data-rate="4.99">4.99%</button>
+<button type="button" class="btn btn-outline-primary rate-btn" data-rate="5.49">5.49%</button>
 
-            <button class="save-btn">
+</div>
 
-                <i class="fa-regular fa-bookmark"></i>
+</form>
 
-                Save Calculation
+</div>
 
-            </button>
+</div>
 
-        </div>
+</div>
 
-    </header>
+<div class="col-lg-9">
 
+<div class="row g-3 mb-4">
 
+<div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small>Monthly Payment</small><h3 id="monthly-payment">0 Kč</h3></div></div></div>
+<div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small>Total Interest</small><h3 id="total-interest">0 Kč</h3></div></div></div>
+<div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small>Total Paid</small><h3 id="total-paid">0 Kč</h3></div></div></div>
+<div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small>Mortgage Amount</small><h3 id="mortgage-amount">0 Kč</h3></div></div></div>
 
-    <!-- =========================
-            MAIN
-    ========================== -->
+</div>
 
-    <main class="container">
+<div class="row g-4">
 
-        <!-- =========================
-                SIDEBAR
-        ========================== -->
+<div class="col-lg-6">
+<div class="card shadow-sm h-100">
+<div class="card-body">
+<h4>Mortgage Summary</h4>
+<div class="d-flex justify-content-between py-2"><span>Property Price</span><strong id="summary-price">0 Kč</strong></div>
+<div class="d-flex justify-content-between py-2"><span>Own Funds</span><strong id="summary-downpayment">0 Kč</strong></div>
+<div class="d-flex justify-content-between py-2"><span>Mortgage</span><strong id="summary-mortgage">0 Kč</strong></div>
+<div class="d-flex justify-content-between py-2"><span>Total Interest</span><strong id="summary-interest">0 Kč</strong></div>
+</div></div></div>
 
-        <aside class="sidebar">
+<div class="col-lg-6">
+<div class="card shadow-sm h-100">
+<div class="card-body">
+<h4>Total Cost Breakdown</h4>
+<canvas id="costChart"></canvas>
+</div></div></div>
 
-            <div class="card">
-
-                <h2>
-
-                    <i class="fa-solid fa-house"></i>
-
-                    Mortgage Details
-
-                </h2>
-
-                <form id="mortgage-form">
-
-                    <div class="form-group">
-
-                        <label for="property-price">
-                            Property Price
-                        </label>
-
-                        <input
-                            type="number"
-                            id="property-price"
-                            placeholder="6 000 000">
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="down-payment">
-                            Own Funds
-                        </label>
-
-                        <input
-                            type="number"
-                            id="down-payment"
-                            placeholder="1 200 000">
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="interest-rate">
-                            Interest Rate (%)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="interest-rate"
-                            placeholder="4.5">
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="loan-term">
-                            Loan Term (Years)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="loan-term"
-                            placeholder="30">
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="payment-frequency">
-                            Payment Frequency
-                        </label>
-
-                        <select id="payment-frequency">
-
-                            <option>Monthly</option>
-
-                        </select>
-
-                    </div>
-
-                    <button type="submit" class="calculate-btn">
-
-                        Calculate Mortgage
-
-                    </button>
-
-                    <button type="reset" class="reset-btn">
-
-                        Reset
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        </aside>
-
-
-
-        <!-- =========================
-                DASHBOARD
-        ========================== -->
-
-        <section class="dashboard">
-
-            <!-- KPI Cards -->
-
-            <section class="top-cards">
-
-                <article class="summary-card">
-
-                    <h3>Monthly Payment</h3>
-
-                    <h2 id="monthly-payment">
-                        0 Kč
-                    </h2>
-
-                </article>
-
-                <article class="summary-card">
-
-                    <h3>Total Interest</h3>
-
-                    <h2 id="total-interest">
-                        0 Kč
-                    </h2>
-
-                </article>
-
-                <article class="summary-card">
-
-                    <h3>Total Paid</h3>
-
-                    <h2 id="total-paid">
-                        0 Kč
-                    </h2>
-
-                </article>
-
-                <article class="summary-card">
-
-                    <h3>Mortgage Amount</h3>
-
-                    <h2 id="mortgage-amount">
-                        0 Kč
-                    </h2>
-
-                </article>
-
-            </section>
-
-
-
-            <!-- Results -->
-
-            <section class="results-section">
-
-                <div class="card">
-
-                    <h2>Your Results</h2>
-
-                </div>
-
-                <div class="card">
-
-                    <h2>Total Cost Breakdown</h2>
-
-                </div>
-
-            </section>
-
-
-
-            <!-- Charts -->
-
-            <section class="charts-section">
-
-                <div class="card">
-
-                    <h2>Amortization Overview</h2>
-
-                </div>
-
-                <div class="card">
-
-                    <h2>Amortization Schedule</h2>
-
-                </div>
-
-            </section>
-
-
-
-            <!-- Feature Cards -->
-
-            <section class="features">
-
-                <div class="feature-card">
-
-                    Compare Interest Rates
-
-                </div>
-
-                <div class="feature-card">
-
-                    Refinance Calculator
-
-                </div>
-
-                <div class="feature-card">
-
-                    Affordability Calculator
-
-                </div>
-
-                <div class="feature-card">
-
-                    Actions
-
-                </div>
-
-            </section>
-
-
-
-            <!-- Compare Rates -->
-
-            <section class="compare-rates">
-
-                <div class="card">
-
-                    <h2>
-
-                        Compare Interest Rates
-
-                    </h2>
-
-                </div>
-
-            </section>
-
-        </section>
-
-    </main>
-
-
-
-    <footer>
-
-        © 2026 HypoCalc CZ
-
-    </footer>
-
-    <script src="script.js"></script>
+<div class="col-lg-6">
+<div class="card shadow-sm h-100">
+<div class="card-body">
+<h4>Mortgage Balance Over Time</h4>
+<canvas id="balanceChart"></canvas>
+</div></div></div>
+
+<div class="col-lg-6">
+<div class="card shadow-sm h-100">
+<div class="card-body">
+<h4>Amortization Schedule</h4>
+<div class="table-responsive">
+<table class="table table-hover">
+<thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+<tbody id="amortization-body"></tbody>
+</table>
+</div>
+</div></div></div>
+
+</div>
+
+<div class="row mt-4 g-3">
+<div class="col-md-3"><div class="card text-center p-3"><i class="fa-solid fa-percent fa-2x mb-2"></i><h5>Compare Rates</h5></div></div>
+<div class="col-md-3"><div class="card text-center p-3"><i class="fa-solid fa-building-columns fa-2x mb-2"></i><h5>Compare Banks</h5></div></div>
+<div class="col-md-3"><div class="card text-center p-3"><i class="fa-solid fa-arrow-rotate-left fa-2x mb-2"></i><h5>Refinance</h5></div></div>
+<div class="col-md-3"><div class="card text-center p-3"><i class="fa-solid fa-wallet fa-2x mb-2"></i><h5>Affordability</h5></div></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer class="text-center py-4">
+© 2026 HypoCalc CZ
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/calculator.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/table.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/pdf.js"></script>
+<script src="assets/js/script.js"></script>
 
 </body>
-
 </html>
